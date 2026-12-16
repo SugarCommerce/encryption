@@ -212,11 +212,27 @@ class Secrets {
 			return false;
 		}
 
+		$name   = $this->option_name( $option );
+		$hook   = 'pre_option_' . $name;
+		$answer = array( $this, 'intercept_option_value' );
+
+		// Core's update_option() asks get_option() whether there is a row to
+		// write over. Interception answers '' for an option not saved yet, so
+		// core would update a row that is not there and the value would be
+		// lost: the first save is made without it.
+		$paused = remove_filter( $hook, $answer, 10 );
+		$first  = null === get_option( $name, null );
+		$saved  = $first && update_option( $name, $encrypted );
+
+		if ( $paused ) {
+			add_filter( $hook, $answer, 10, 2 );
+		}
+
 		if ( $this->auto_intercept ) {
 			$this->track_option( $option );
 		}
 
-		return update_option( $this->option_name( $option ), $encrypted );
+		return $first ? $saved : update_option( $name, $encrypted );
 	}
 
 	/**

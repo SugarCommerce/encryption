@@ -124,10 +124,20 @@ function esc_html( $text ) {
 }
 
 function get_option( $name, $fallback = false ) {
-	return $GLOBALS['ts_options'][ $name ] ?? $fallback;
+	$pre = apply_filters( 'pre_option_' . $name, false, $name, $fallback );
+
+	return false !== $pre ? $pre : ( $GLOBALS['ts_options'][ $name ] ?? $fallback );
 }
 
+// As core's: get_option() says whether there is a row, and a row that is
+// not there is not updated.
 function update_option( $name, $value, $autoload = null ) {
+	$old = get_option( $name );
+
+	if ( $value === $old || ( false !== $old && ! isset( $GLOBALS['ts_options'][ $name ] ) ) ) {
+		return false;
+	}
+
 	$GLOBALS['ts_options'][ $name ] = $value;
 
 	return true;

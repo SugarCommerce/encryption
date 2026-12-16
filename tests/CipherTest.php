@@ -194,6 +194,25 @@ final class CipherTest extends TestCase {
 		$this->assertCount( 1, $GLOBALS['ts_hooks'][ $hook ], 'Put back after reading, once.' );
 	}
 
+	public function test_the_first_save_of_an_intercepted_option_is_kept(): void {
+		$saved = new Secrets( 'cipherpfx', ts_key( 'k' ) );
+
+		// Answered '' by the interception, an option not saved yet looks like
+		// a row to write over, which is not there.
+		$this->assertTrue( $saved->update_option( 'api_key', 'first' ) );
+		$this->assertTrue( $saved->cipher()->is_encrypted( $GLOBALS['ts_options']['cipherpfx_api_key'] ) );
+		$this->assertTrue( $saved->update_option( 'api_key', 'second' ) );
+		$this->assertSame( 'second', get_option( 'cipherpfx_api_key' ) );
+
+		// The same for one tracked before there was anything to read.
+		$booted = new Secrets( 'cipherpfx', ts_key( 'k' ) );
+		$booted->track_option( 'token' );
+
+		$this->assertTrue( $booted->update_option( 'token', 'first' ) );
+		$this->assertSame( 'first', get_option( 'cipherpfx_token' ) );
+		$this->assertCount( 1, $GLOBALS['ts_hooks']['pre_option_cipherpfx_token'], 'Put back after saving, once.' );
+	}
+
 	public function test_interception_can_be_switched_off_and_on(): void {
 		$secrets = new Secrets( 'cipherpfx', ts_key( 'k' ) );
 		$hook    = 'pre_option_cipherpfx_api_key';
