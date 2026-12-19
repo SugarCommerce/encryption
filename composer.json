@@ -1,7 +1,7 @@
 {
   "name": "sugarcommerce/encryption",
   "description": "Encrypt secrets such as API keys stored in WordPress.",
-  "homepage": "https://github.com/sugarcommerce/encryption",
+  "homepage": "https://github.com/SugarCommerce/encryption",
   "type": "library",
   "license": "GPL-2.0-or-later",
   "authors": [
@@ -57,7 +57,7 @@
     "format:check": "phpcs --standard=phpcs-format.xml.dist"
   },
   "support": {
-    "issues": "https://github.com/sugarcommerce/encryption/issues",
-    "source": "https://github.com/sugarcommerce/encryption"
+    "issues": "https://github.com/SugarCommerce/encryption/issues",
+    "source": "https://github.com/SugarCommerce/encryption"
   }
 }
