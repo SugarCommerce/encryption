@@ -1,6 +1,6 @@
 {
   "name": "sugarcommerce/encryption",
-  "description": "Encryption at rest for a WordPress plugin: an authenticated cipher keyed from the site's salts, and secrets kept encrypted in options, transients and meta, overridable from wp-config.php or the environment.",
+  "description": "Encrypt secrets such as API keys stored in WordPress.",
   "homepage": "https://github.com/sugarcommerce/encryption",
   "type": "library",
   "license": "GPL-2.0-or-later",
